@@ -1,5 +1,6 @@
 const Web3 = require('web3')
 const { rpcUrl, privateKey } = require('../config')
+const logger = require('./logger')
 
 function setup() {
   try {
@@ -9,7 +10,7 @@ function setup() {
     web3.eth.defaultAccount = account.address
     return web3
   } catch(e) {
-    console.error('web3 failed')
+    logger.error('web3 failed', { error: e.message })
   }
 }
 const web3 = setup()
