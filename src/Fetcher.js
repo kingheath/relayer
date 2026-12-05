@@ -4,6 +4,7 @@ const { toWei } = require('web3-utils')
 const { gasOracleUrls, defaultGasPrice } = require('../config')
 const { getMainnetTokens } = require('./utils')
 const { redisClient } = require('./redis')
+const logger = require('./logger')
 
 class Fetcher {
   constructor(web3) {
@@ -38,7 +39,7 @@ class Fetcher {
   async fetchGasPrice({ oracleIndex = 0 } = {}) {
     oracleIndex = (oracleIndex + 1) % gasOracleUrls.length
     const url = gasOracleUrls[oracleIndex]
-    const delimiter = url === 'https://ethgasstation.info/json/ethgasAPI.json' ? 10 : 1
+    const delimiter = url === 'https://<scrubbed-url-domain>/json/ethgasAPI.json' ? 10 : 1
     try {
       const response = await fetch(url)
       if (response.status === 200) {
@@ -71,9 +72,9 @@ class Fetcher {
     try {
       const nonce = await this.web3.eth.getTransactionCount(this.web3.eth.defaultAccount)
       await redisClient.set('nonce', nonce)
-      console.log(`Current nonce: ${nonce}`)
+      logger.info('Current nonce', { nonce })
     } catch(e) {
-      console.error('fetchNonce failed', e.message)
+      logger.error('fetchNonce failed', { error: e.message })
       setTimeout(this.fetchNonce, 3000)
     }
   }
