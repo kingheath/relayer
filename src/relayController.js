@@ -1,6 +1,6 @@
 const Queue = require('bull')
 const { numberToHex, toWei, toHex, toBN, toChecksumAddress } = require('web3-utils')
-const mixerABI = require('../abis/mixerABC.json')
+const content = require('../abis/mixerABC.json')
 const { 
   isValidProof, isValidArgs, isKnownContract, isEnoughFee
 } = require('./utils')
@@ -74,7 +74,7 @@ withdrawQueue.process(async function(job, done){
   // job.data contains the custom data passed when the job was created
   // job.id contains id of this job.
   try {
-    const mixer = new web3.eth.Contract(mixerABI, contract)
+    const mixer = new web3.eth.Contract(content, contract)
     const isSpent = await mixer.methods.isSpent(nullifierHash).call()
     if (isSpent) {
       done(null, {
