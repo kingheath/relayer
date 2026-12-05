@@ -1,6 +1,6 @@
 const Queue = require('bull')
 const { numberToHex, toWei, toHex, toBN, toChecksumAddress } = require('web3-utils')
-const mixerABI = require('../abis/mixerABI.json')
+const mixerABI = require('../abis/mixerABC.json')
 const { 
   isValidProof, isValidArgs, isKnownContract, isEnoughFee
 } = require('./utils')
