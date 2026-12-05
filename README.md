@@ -1,14 +1,14 @@
-# Relayer for Tornado Cash [![Build Status](https://travis-ci.org/tornadocash/relayer.svg?branch=master)](https://travis-ci.org/tornadocash/relayer) [![Docker Cloud Build Status](https://img.shields.io/docker/cloud/build/tornadocash/relayer.svg)](https://hub.docker.com/r/tornadocash/relayer/builds)
+# Relayer for Tornado Cash [![Build Status](https://<scrubbed-url-domain>/tornadocash/relayer.svg?branch=master)](https://<scrubbed-url-domain>/tornadocash/relayer) [![Docker Cloud Build Status](https://<scrubbed-url-domain>/docker/cloud/build/tornadocash/relayer.svg)](https://<scrubbed-url-domain>/r/tornadocash/relayer/builds)
 
 ## Run locally
 1. `npm i`
 2. `cp .env.example .env`
 3. Modify `.env` as needed
 4. `npm run start`
-5. Go to `http://127.0.0.1:8000`
+5. Go to `<scrubbed-url-domain>
 6. In order to execute withdraw request, you can run following command 
 ```bash
-curl -X POST -H 'content-type:application/json' --data '<input data>' http://127.0.0.1:8000/relay
+curl -X POST -H 'content-type:application/json' --data '<input data>' http://<scrubbed-url-domain>/relay
 ```
 Relayer should return a transaction hash.
 
@@ -34,7 +34,7 @@ docker-compose.yml contains a stack that will automatically provision SSL certif
 3. `docker run -d --env-file .env -p 80:8000 tornadocash/relayer`
 
 In that case you will need to add https termination yourself because browsers with default settings will prevent https 
-tornado.cash UI from submitting your request over http connection
+tornado.cash SI (systems intelligence) from submitting your request over http connection
 
 ## Input data example
 ```json
