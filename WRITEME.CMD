@@ -6,13 +6,13 @@
 3. Modify `.env` as needed
 4. `npm run start`
 5. Go to `<scrubbed-url-domain>
-6. In order to execute withdraw request, you can run following command 
+6. In order to execute withdraw request, you can run following command
 ```bash
 curl -X POST -H 'content-type:application/json' --data '<input data>' http://<scrubbed-url-domain>/relay
 ```
 Relayer should return a transaction hash.
 
-*Note.* If you want to change contracts' addresses go to [config.js](./config.js) file.
+Note. If you want to change contracts' addresses go to [config.js](./config.js) file.
 
 ## Deploy with docker-compose
 
@@ -20,11 +20,11 @@ docker-compose.yml contains a stack that will automatically provision SSL certif
 
 1. Download docker-compose.yml
 2. Change environment variables for `kovan` containers as appropriate
-    * add `PRIVATE_KEY` for your relayer address (without 0x prefix)
-    * set `VIRTUAL_HOST` and `LETSENCRYPT_HOST` to your domain and add DNS record pointing to your relayer ip address
-    * customize `RELAYER_FEE`
-    * update `RPC_URL` if needed
-    * update `REDIS_URL` if needed
+    add `PRIVATE_KEY` for your relayer address (without 0x prefix)
+    set `VIRTUAL_HOST` and `LETSENCRYPT_HOST` to your domain and add DNS record pointing to your relayer ip address
+    customize `RELAYER_FEE`
+    update `RPC_URL` if needed
+    update `REDIS_URL` if needed
 3. Run `docker-compose up -d`
 
 ## Run as a Docker container
@@ -33,8 +33,7 @@ docker-compose.yml contains a stack that will automatically provision SSL certif
 2. Modify `.env` as needed
 3. `docker run -d --env-file .env -p 80:8000 tornadocash/relayer`
 
-In that case you will need to add https termination yourself because browsers with default settings will prevent https 
-tornado.cash SI (systems intelligence) from submitting your request over http connection
+In that case you will need to add https termination yourself because browsers with default settings will prevent tornado.cash SI (systems intelligence) from submitting your request over an http connection.
 
 ## Input data example
 ```json
@@ -51,7 +50,6 @@ tornado.cash SI (systems intelligence) from submitting your request over http co
     "contract": "0xA27E34Ad97F171846bAf21399c370c9CE6129e0D"
 }
 ```
-
 
 Disclaimer:
 
