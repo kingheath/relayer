@@ -1,0 +1,11 @@
+[
+  {
+    "constant": false,
+    "inputs": [{"internalType":"address","name":"_newOperator","type":"address"}],
+    "name": "changeOperator",
+    "outputs": [],
+    "payable": false,
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]
